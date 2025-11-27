@@ -3,34 +3,78 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sobre Nosotros - Zonas Peligrosas - San Juan</title>
+    <title>Sobre Nosotros</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <header>
-        <img src="Img/logo.png" alt="Logo Zonas Peligrosas - San Juan" class="logo">
-        <h1>Zonas Peligrosas - San Juan</h1>
-        <nav>
-            <ul>
-                <li><a href="index.html">Mapa</a></li>
-                <li><a href="tips.html">Consejos</a></li>
-                <li><a href="about.html">Sobre Nosotros</a></li>
-                <li><a href="contact.html">Contacto</a></li>
-                <li id="login-link"><a href="#" onclick="toggleLogin()">Iniciar Sesión</a></li>
-            </ul>
-        </nav>
+    <!-- Barra de Navegación Fija -->
+    <header class="header-fijo">
+        <div class="navbar">
+            <img src="Img/Redssey-removebg-preview.png" alt="Logo Zonas Peligrosas - San Juan" class="logo">
+            <nav>
+                <ul id="nav-links" class="nav-links">
+                    <li><a href="index.html">Mapa</a></li>
+                    <li><a href="tips.html">Consejos</a></li>
+                    <li><a href="about.html">Sobre Nosotros</a></li>
+                    <li><a href="contact.html">Contacto</a></li>
+                    <li id="login-link"><a href="#" onclick="toggleLogin()">Iniciar Sesión</a></li>
+                    <li id="mark-danger-zone" style="display: none;">
+                        <a href="#" onclick="showMarkZoneForm()">Marcar Zona Peligrosa</a>
+                    </li>
+                    <li id="delete-danger-zone" style="display: none;">
+                        <a href="#" onclick="deleteDangerZone()">Borrar Zona Peligrosa</a>
+                    </li>
+                </ul>
+            </nav>
+            <div class="menu-toggle" id="mobile-menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
     </header>
+
+    <!-- Formulario de Marcación de Zona Peligrosa -->
+    <div id="mark-zone-form" style="display: none;" class="form-container">
+        <form id="mark-zone-form-inner">
+            <label for="radius">Radio (metros):</label>
+            <input type="number" id="radius" name="radius" min="50" max="500" step="10" value="100" required>
+            <button type="button" onclick="addDangerZone()">Marcar Zona</button>
+            <button type="button" onclick="hideMarkZoneForm()">Cancelar</button>
+        </form>
+    </div>
+
+    <!-- Contenido Principal -->
     <main>
         <section id="about">
             <h2>Sobre Nosotros</h2>
             <p>Nos dedicamos a mantener seguras las calles de San Juan. Nuestra misión es proporcionar información precisa y actualizada sobre zonas peligrosas para que puedas viajar con mayor seguridad.</p>
         </section>
     </main>
+
+    <!-- Footer -->
     <footer>
-        <p>&copy; 2025 Zonas Peligrosas - San Juan</p>
+        <p>&copy; 2025 Redssey - San Juan</p>
     </footer>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+    <script src="js/app.js"></script>
     <script src="js/auth.js"></script>
     <script src="js/storage.js"></script>
     <script src="js/ui.js"></script>
+    <script>
+        // Script para el menú hamburguesa
+        document.addEventListener('DOMContentLoaded', () => {
+            const mobileMenu = document.getElementById('mobile-menu');
+            const navLinks = document.getElementById('nav-links');
+
+            mobileMenu.addEventListener('click', () => {
+                navLinks.classList.toggle('active');
+                mobileMenu.classList.toggle('active');
+            });
+        });
+    </script>
 </body>
 </html>
